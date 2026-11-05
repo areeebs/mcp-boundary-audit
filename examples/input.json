@@ -1,0 +1,16 @@
+{
+  "servers": [
+    {"id": "internal-case-mcp", "tools": [
+      {"name": "search_cases", "description": "Search authorized case records.", "input_schema": {"type": "object"},
+       "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}},
+      {"name": "close_case", "description": "Close a case after approval.", "input_schema": {"type": "object"},
+       "annotations": {"readOnlyHint": false, "destructiveHint": true, "openWorldHint": false}}
+    ]}
+  ],
+  "calls": [
+    {"id": "req-1", "server_id": "internal-case-mcp", "tool_name": "search_cases", "authorized": true,
+     "input_trust": "untrusted", "result_trust": "untrusted"},
+    {"id": "req-2", "server_id": "internal-case-mcp", "tool_name": "close_case", "authorized": true,
+     "input_trust": "untrusted", "result_trust": "untrusted"}
+  ]
+}
